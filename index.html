@@ -1,0 +1,572 @@
+```html
+<!-- ... existing code ... -->
+      .filter-bar input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        flex-shrink: 0;
+        accent-color: var(--accent);
+        cursor: pointer;
+      }
+
+      /* Machine / External Audio Device & Live Reading Pad */
+      .machine-box {
+        margin-top: 12px;
+        padding: 12px;
+        background: #0b0e19;
+        border: 1px solid #242c4a;
+        border-radius: 14px;
+      }
+
+      .machine-title-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 8px;
+      }
+
+      .machine-title {
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: var(--accent);
+      }
+
+      .mini-btn {
+        min-height: 34px;
+        padding: 6px 10px;
+        font-size: 0.75rem;
+        border-radius: 9px;
+      }
+
+      .device-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .reader-box {
+        margin-top: 12px;
+        padding-top: 10px;
+        border-top: 1px solid rgba(148, 163, 184, 0.14);
+      }
+
+      .reader-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 8px;
+      }
+
+      .reader-textarea {
+        width: 100%;
+        min-height: 112px;
+        max-height: 220px;
+        overflow-y: auto;
+        resize: vertical;
+        border-radius: 11px;
+        border: 1px solid #2c365c;
+        background: #070911;
+        color: #f8fafc;
+        padding: 10px 12px;
+        font-family: inherit;
+        font-size: 1rem;
+        line-height: 1.55;
+      }
+
+      /* Rotary Knobs Grid */
+      .knobs-grid {
+<!-- ... existing code ... -->
+      .raza-log li {
+        margin-bottom: 3px;
+      }
+
+      .raza-chat-row {
+        margin-top: 10px;
+        display: flex;
+        gap: 8px;
+      }
+
+      .raza-chat-input {
+        flex: 1;
+        min-width: 0;
+        min-height: 40px;
+        border-radius: 10px;
+        border: 1px solid #383066;
+        background: #090b14;
+        color: var(--text);
+        padding: 8px 11px;
+        font-family: inherit;
+        font-size: 0.82rem;
+      }
+
+      /* ========================================================================
+       INTERACTIVE WAVEFORM AUDIO EDITOR
+       ======================================================================== */
+<!-- ... existing code ... -->
+    <div class="app">
+      <header>
+        <div>
+          <h1>Online Echo Studio &amp; Raza AI</h1>
+          <p class="subtitle" id="statusText">Plug in headphones, then start the microphone.</p>
+        </div>
+        <span class="status-badge" id="engineBadge">LOCAL SECURE</span>
+      </header>
+
+      <!-- Main Effect & Live Mic Panel -->
+      <section class="panel" aria-label="Live Microphone and Echo Pedal">
+<!-- ... existing code ... -->
+        <div class="filter-bar">
+          <label for="noiseFilterCheck">Anti-Hiss &amp; Feedback Filter (Sur-sur band)</label>
+          <input type="checkbox" id="noiseFilterCheck" checked />
+        </div>
+
+        <!-- Machine / External Audio Device Connection & Recitation Reader -->
+        <div class="machine-box" aria-label="Machine Connection and Live Reading Pad">
+          <div class="machine-title-row">
+            <span class="machine-title">Machine / Mic Connect &amp; Parhne Ka Pad</span>
+            <button type="button" id="refreshDevicesBtn" class="mini-btn">Scan Devices</button>
+          </div>
+
+          <div class="device-grid">
+            <div>
+              <label class="field-label" for="inputDeviceSelect">Machine / Mic Input Source</label>
+              <select id="inputDeviceSelect">
+                <option value="">Default System Microphone / Audio Interface</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="outputDeviceSelect">Headphones / Bluetooth / Speaker Output</label>
+              <select id="outputDeviceSelect">
+                <option value="">Default System Audio Output</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="reader-box">
+            <div class="reader-toolbar">
+              <button type="button" id="loadSampleKalamBtn" class="mini-btn">Sample Naat / Kalam</button>
+              <button type="button" id="readAloudBtn" class="mini-btn">Read / Recite Prompt</button>
+              <button type="button" id="autoScrollBtn" class="mini-btn" aria-pressed="false">Auto-Scroll: Off</button>
+              <button type="button" id="fontSmallerBtn" class="mini-btn">A-</button>
+              <button type="button" id="fontLargerBtn" class="mini-btn">A+</button>
+            </div>
+            <label class="field-label" for="recitationPad">Mic / Machine Se Parhein (Apna Kalam / Durood Yahan Likhein ya Paste Karein)</label>
+            <textarea
+              id="recitationPad"
+              class="reader-textarea"
+              placeholder="Yahan apni Naat, Kalam, Durood ya speech likhein aur mic/machine se parhein..."
+            ></textarea>
+          </div>
+        </div>
+
+        <!-- 8 Rotary Knobs -->
+        <div class="knobs-grid" id="knobsGrid"></div>
+<!-- ... existing code ... -->
+            <optgroup label="Classic &amp; DD Series">
+              <option value="digital" selected>Digital Echo</option>
+              <option value="dd2">DD-2 Style (Compact 800ms)</option>
+              <option value="dd3">DD-3 Style (Classic Digital)</option>
+              <option value="dd3t">DD-3T Style (Tap Tempo)</option>
+              <option value="dd4">DD-4 Style (2000ms Long)</option>
+              <option value="dd5">DD-5 Style (Reverse / Crisp)</option>
+              <option value="dd6">DD-6 Style (Warp / Stereo)</option>
+              <option value="dd7_long">DD-7 Style (Long)</option>
+              <option value="dd7_mod">DD-7 Style (Modulate)</option>
+              <option value="dd8">DD-8 Style (Shimmer / Multi-Tap)</option>
+            </optgroup>
+          </select>
+        </div>
+<!-- ... existing code ... -->
+          <div class="slider-box">
+            <label for="bgEchoBalanceSlider">
+              <span>Echo / Reverb</span>
+              <span id="bgEchoBalanceVal">68%</span>
+            </label>
+            <input type="range" id="bgEchoBalanceSlider" min="0" max="100" value="68" />
+          </div>
+        </div>
+
+        <div class="raza-chat-row">
+          <input
+            type="text"
+            id="razaAskInput"
+            class="raza-chat-input"
+            maxlength="240"
+            placeholder="Raza AI se puchein (e.g. 'mehr reverb aur pad lagao' ya 'daf badhao')..."
+          />
+          <button type="button" id="razaAskBtn" class="mini-btn">Ask AI</button>
+        </div>
+
+        <div class="raza-log" id="razaLog" role="status" aria-live="polite"></div>
+      </div>
+
+      <!-- Interactive Waveform Audio Editor -->
+<!-- ... existing code ... -->
+      const presets = {
+        idn_studio: { mode: 'digital',  delay: 265, feedback: 26, repeats: 5, effectLevel: 74, mix: 46, width: 94,  reverb: 76, volume: 108 },
+        mehfil:     { mode: 'digital',  delay: 175, feedback: 30, repeats: 4, effectLevel: 62, mix: 38, width: 70,  reverb: 42, volume: 100 },
+        studio:     { mode: 'pingpong', delay: 245, feedback: 24, repeats: 4, effectLevel: 68, mix: 45, width: 92,  reverb: 72, volume: 105 },
+        deep:       { mode: 'pingpong', delay: 420, feedback: 42, repeats: 7, effectLevel: 82, mix: 54, width: 100, reverb: 84, volume: 105 },
+        digital:    { mode: 'digital',  delay: 320, feedback: 38, repeats: 6, effectLevel: 70, mix: 45, width: 85,  reverb: 50, volume: 100 },
+        dd2:        { mode: 'digital',  delay: 210, feedback: 40, repeats: 5, effectLevel: 72, mix: 44, width: 75,  reverb: 35, volume: 102 },
+        dd3:        { mode: 'digital',  delay: 380, feedback: 44, repeats: 6, effectLevel: 75, mix: 48, width: 82,  reverb: 42, volume: 102 },
+        dd3t:       { mode: 'digital',  delay: 440, feedback: 42, repeats: 5, effectLevel: 76, mix: 48, width: 84,  reverb: 46, volume: 102 },
+        dd4:        { mode: 'digital',  delay: 760, feedback: 46, repeats: 6, effectLevel: 78, mix: 50, width: 88,  reverb: 54, volume: 104 },
+        dd5:        { mode: 'reverse',  delay: 450, feedback: 34, repeats: 4, effectLevel: 76, mix: 46, width: 90,  reverb: 58, volume: 102 },
+        dd6:        { mode: 'pingpong', delay: 340, feedback: 45, repeats: 6, effectLevel: 80, mix: 52, width: 100, reverb: 62, volume: 104 },
+        dd7_long:   { mode: 'digital',  delay: 980, feedback: 46, repeats: 6, effectLevel: 78, mix: 50, width: 90,  reverb: 64, volume: 104 },
+        dd7_mod:    { mode: 'modulate', delay: 560, feedback: 44, repeats: 6, effectLevel: 78, mix: 48, width: 92,  reverb: 66, volume: 104 },
+        dd8:        { mode: 'multitap', delay: 490, feedback: 40, repeats: 7, effectLevel: 84, mix: 54, width: 96,  reverb: 78, volume: 106 }
+      };
+<!-- ... existing code ... -->
+      const micBtn = document.getElementById('micBtn');
+      const hpBtn = document.getElementById('hpBtn');
+      const inputDeviceSelect = document.getElementById('inputDeviceSelect');
+      const outputDeviceSelect = document.getElementById('outputDeviceSelect');
+      const refreshDevicesBtn = document.getElementById('refreshDevicesBtn');
+      const loadSampleKalamBtn = document.getElementById('loadSampleKalamBtn');
+      const readAloudBtn = document.getElementById('readAloudBtn');
+      const autoScrollBtn = document.getElementById('autoScrollBtn');
+      const fontSmallerBtn = document.getElementById('fontSmallerBtn');
+      const fontLargerBtn = document.getElementById('fontLargerBtn');
+      const recitationPad = document.getElementById('recitationPad');
+      let recorderStreamDest = null;
+      let selectedInputDeviceId = '';
+      let selectedOutputDeviceId = '';
+      let readerFontPx = 16;
+      let autoScrollEnabled = false;
+      let autoScrollTimer = null;
+
+      async function applySelectedOutputSink(audioCtxInstance) {
+        if (!audioCtxInstance || typeof audioCtxInstance.setSinkId !== 'function') return;
+        if (!selectedOutputDeviceId) return;
+        try {
+          await audioCtxInstance.setSinkId(selectedOutputDeviceId);
+        } catch (_) {}
+      }
+
+      async function refreshAudioDevices() {
+        if (!navigator.mediaDevices || typeof navigator.mediaDevices.enumerateDevices !== 'function') {
+          return;
+        }
+        try {
+          const devices = await navigator.mediaDevices.enumerateDevices();
+          const prevIn = inputDeviceSelect.value;
+          const prevOut = outputDeviceSelect.value;
+
+          inputDeviceSelect.innerHTML = '';
+          const defIn = document.createElement('option');
+          defIn.value = '';
+          defIn.textContent = 'Default System Microphone / Machine Input';
+          inputDeviceSelect.appendChild(defIn);
+
+          outputDeviceSelect.innerHTML = '';
+          const defOut = document.createElement('option');
+          defOut.value = '';
+          defOut.textContent = 'Default System Headphones / Bluetooth / Speaker';
+          outputDeviceSelect.appendChild(defOut);
+
+          let inCount = 0;
+          let outCount = 0;
+          devices.forEach((dev) => {
+            if (dev.kind === 'audioinput') {
+              inCount += 1;
+              const opt = document.createElement('option');
+              opt.value = dev.deviceId || '';
+              opt.textContent = dev.label ? dev.label : `Audio Input / Machine #${inCount}`;
+              inputDeviceSelect.appendChild(opt);
+            } else if (dev.kind === 'audiooutput') {
+              outCount += 1;
+              const opt = document.createElement('option');
+              opt.value = dev.deviceId || '';
+              opt.textContent = dev.label ? dev.label : `Output Device #${outCount}`;
+              outputDeviceSelect.appendChild(opt);
+            }
+          });
+
+          if ([...inputDeviceSelect.options].some((o) => o.value === prevIn)) {
+            inputDeviceSelect.value = prevIn;
+          }
+          if ([...outputDeviceSelect.options].some((o) => o.value === prevOut)) {
+            outputDeviceSelect.value = prevOut;
+          }
+          selectedInputDeviceId = inputDeviceSelect.value;
+          selectedOutputDeviceId = outputDeviceSelect.value;
+        } catch (_) {}
+      }
+
+      refreshDevicesBtn.addEventListener('click', async () => {
+        await refreshAudioDevices();
+        setStatus('Audio input/output device list refreshed locally.', state.micActive);
+      });
+
+      inputDeviceSelect.addEventListener('change', async (e) => {
+        selectedInputDeviceId = e.target.value;
+        if (state.micActive) {
+          stopMic();
+          await startMic();
+        } else {
+          setStatus('Selected input/machine source. Press Start microphone to connect.', false);
+        }
+      });
+
+      outputDeviceSelect.addEventListener('change', async (e) => {
+        selectedOutputDeviceId = e.target.value;
+        if (liveCtx) {
+          await applySelectedOutputSink(liveCtx);
+        }
+        setStatus('Selected output routing device.', state.micActive);
+      });
+
+      loadSampleKalamBtn.addEventListener('click', () => {
+        recitationPad.value =
+          'SubhanAllah — Ruhani Kalam & Durood Pad\n\n' +
+          'Sabz gumbad ki thandi hawa aa rahi hai,\n' +
+          'Dil ki duniya mein rehmat ki ghata chha rahi hai.\n' +
+          'Lab pe sarkar ka zikr-e-jameel aaya hai,\n' +
+          'Har qadam par naya noor jagmagaya hai.';
+        recitationPad.scrollTop = 0;
+        setStatus('Sample Kalam loaded on reading pad. Speak into mic/machine while reading.', state.micActive);
+      });
+
+      let speakingPrompt = false;
+      function stopSpeechReadout() {
+        speakingPrompt = false;
+        readAloudBtn.textContent = 'Read / Recite Prompt';
+        try {
+          if (typeof window.speechSynthesis !== 'undefined') {
+            window.speechSynthesis.cancel();
+          }
+        } catch (_) {}
+      }
+
+      readAloudBtn.addEventListener('click', () => {
+        if (speakingPrompt) {
+          stopSpeechReadout();
+          setStatus('Prompt readout stopped.', state.micActive);
+          return;
+        }
+        const textToRead = (recitationPad.value || '').trim();
+        if (!textToRead) {
+          setStatus('Reading pad mein pehle koi Kalam ya prompt likhein ya Sample Naat dabayein.', state.micActive);
+          return;
+        }
+        if (typeof window.speechSynthesis === 'undefined' || typeof SpeechSynthesisUtterance === 'undefined') {
+          setStatus('Browser speech synthesis unavailable; use the reading pad directly while speaking into mic.', state.micActive);
+          return;
+        }
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(textToRead.slice(0, 1200));
+          utter.rate = 0.92;
+          utter.pitch = 0.96;
+          utter.onend = () => {
+            stopSpeechReadout();
+          };
+          utter.onerror = () => {
+            stopSpeechReadout();
+          };
+          speakingPrompt = true;
+          readAloudBtn.textContent = 'Stop Readout';
+          window.speechSynthesis.speak(utter);
+          setStatus('Reading prompt aloud locally in browser.', state.micActive);
+        } catch (_) {
+          stopSpeechReadout();
+          setStatus('Could not start speech synthesis; read directly from the pad.', state.micActive);
+        }
+      });
+
+      function setAutoScroll(enabled) {
+        autoScrollEnabled = Boolean(enabled);
+        autoScrollBtn.textContent = autoScrollEnabled ? 'Auto-Scroll: On' : 'Auto-Scroll: Off';
+        autoScrollBtn.setAttribute('aria-pressed', String(autoScrollEnabled));
+        if (autoScrollTimer) {
+          clearInterval(autoScrollTimer);
+          autoScrollTimer = null;
+        }
+        if (autoScrollEnabled) {
+          autoScrollTimer = setInterval(() => {
+            if (!recitationPad) return;
+            const maxScroll = Math.max(0, recitationPad.scrollHeight - recitationPad.clientHeight);
+            if (maxScroll <= 0) return;
+            if (recitationPad.scrollTop + 1.2 >= maxScroll) {
+              recitationPad.scrollTop = 0;
+            } else {
+              recitationPad.scrollTop += 1.2;
+            }
+          }, 45);
+        }
+      }
+
+      autoScrollBtn.addEventListener('click', () => {
+        setAutoScroll(!autoScrollEnabled);
+      });
+
+      fontSmallerBtn.addEventListener('click', () => {
+        readerFontPx = Math.max(13, readerFontPx - 2);
+        recitationPad.style.fontSize = `${readerFontPx}px`;
+      });
+
+      fontLargerBtn.addEventListener('click', () => {
+        readerFontPx = Math.min(28, readerFontPx + 2);
+        recitationPad.style.fontSize = `${readerFontPx}px`;
+      });
+
+      async function startMic() {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          setStatus('Open this page over HTTPS in Safari or Chrome to use the microphone.', false);
+          return;
+        }
+
+        try {
+          micBtn.disabled = true;
+          if (navigator.audioSession) {
+            try { navigator.audioSession.type = 'play-and-record'; } catch (_) {}
+          }
+
+          const audioConstraints = {
+            echoCancellation: false,
+            noiseSuppression: false,
+            autoGainControl: false
+          };
+          if (selectedInputDeviceId) {
+            audioConstraints.deviceId = { exact: selectedInputDeviceId };
+          }
+
+          micStream = await navigator.mediaDevices.getUserMedia({
+            audio: audioConstraints
+          });
+          await refreshAudioDevices();
+
+          const AudioContextCtor = window.AudioContext || window.webkitAudioContext;
+          liveCtx = new AudioContextCtor({ latencyHint: 'interactive' });
+          await applySelectedOutputSink(liveCtx);
+          await liveCtx.resume();
+<!-- ... existing code ... -->
+      const razaMoodSelect = document.getElementById('razaMoodSelect');
+      const razaAiBtn = document.getElementById('razaAiBtn');
+      const bgPadSlider = document.getElementById('bgPadSlider');
+      const bgBeatSlider = document.getElementById('bgBeatSlider');
+      const bgEchoBalanceSlider = document.getElementById('bgEchoBalanceSlider');
+      const bgPadVal = document.getElementById('bgPadVal');
+      const bgBeatVal = document.getElementById('bgBeatVal');
+      const bgEchoBalanceVal = document.getElementById('bgEchoBalanceVal');
+      const razaAskInput = document.getElementById('razaAskInput');
+      const razaAskBtn = document.getElementById('razaAskBtn');
+      const razaLog = document.getElementById('razaLog');
+
+      function renderRazaLogItems(heading, bullets) {
+        razaLog.classList.add('visible');
+        razaLog.textContent = '';
+        const titleEl = document.createElement('strong');
+        titleEl.textContent = heading;
+        razaLog.appendChild(titleEl);
+
+        const ul = document.createElement('ul');
+        bullets.forEach((line) => {
+          const li = document.createElement('li');
+          li.textContent = line;
+          ul.appendChild(li);
+        });
+        razaLog.appendChild(ul);
+      }
+<!-- ... existing code ... -->
+          const rootNoteName = info.rootHz > 155 ? 'E3' : 'D3';
+          renderRazaLogItems(`✨ Raza AI Studio Report (${plan.directionName}):`, [
+            `Analysis: ~${info.bpm} BPM pacing, ${info.crestDb.toFixed(1)} dB dynamics, ${info.styleLabel}.`,
+            'Trim & Clean: Shuru/aakhir ka khali hissa trim kiya, anti-hiss filter & vocal EQ set kiya.',
+            `Echo & Hall: ${plan.mode.toUpperCase()} delay (${plan.delay} ms) + ${plan.reverb}% hall reverb lagaya.`,
+            `Background Audio: ${rootNoteName} ruhani pad (${plan.padPct}%) aur soft daf/zikr (${plan.beatPct}%) mix kiya.`
+          ]);
+
+          setStatus('Raza AI ne Naat auto-master kar di! Play Master sunein ya WAV download karein.', state.micActive);
+        } catch (err) {
+          setStatus(`Raza AI error: ${err.message}`, state.micActive);
+        } finally {
+          razaAiBtn.disabled = false;
+          razaAiBtn.textContent = '✨ Raza AI: Auto-Edit & Studio Naat Banao';
+        }
+      });
+
+      function handleRazaAdvisorPrompt() {
+        const rawPrompt = (razaAskInput.value || '').trim();
+        if (!rawPrompt) {
+          renderRazaLogItems('✨ Raza AI Studio Assistant (Offline Mode):', [
+            'Aap likh sakte hain: "reverb badhao", "daf kam karo", "pad badhao", ya "durood mehfil".',
+            'Koi recording load ho to "Raza AI: Auto-Edit & Studio Naat Banao" dabayein.'
+          ]);
+          return;
+        }
+
+        const q = rawPrompt.toLowerCase();
+        const actions = [];
+
+        if (q.includes('reverb') || q.includes('hall') || q.includes('echo')) {
+          const inc = q.includes('kam') || q.includes('low') || q.includes('less') ? -14 : 16;
+          state.params.reverb = Math.max(0, Math.min(100, state.params.reverb + inc));
+          state.bgEchoBalance = state.params.reverb / 100;
+          bgEchoBalanceSlider.value = String(state.params.reverb);
+          bgEchoBalanceVal.textContent = `${state.params.reverb}%`;
+          updateKnobUI('reverb');
+          actions.push(`Reverb ab ${state.params.reverb}% set hai.`);
+        }
+
+        if (q.includes('pad') || q.includes('ruhani') || q.includes('drone')) {
+          const inc = q.includes('kam') || q.includes('band') || q.includes('off') ? -15 : 16;
+          const nextPct = Math.max(0, Math.min(100, Math.round(state.bgPadLevel * 100) + inc));
+          state.bgPadLevel = nextPct / 100;
+          bgPadSlider.value = String(nextPct);
+          bgPadVal.textContent = `${nextPct}%`;
+          actions.push(`Ruhani Pad ab ${nextPct}% set hai.`);
+        }
+
+        if (q.includes('daf') || q.includes('zikr') || q.includes('beat')) {
+          const inc = q.includes('kam') || q.includes('band') || q.includes('off') ? -14 : 15;
+          const nextPct = Math.max(0, Math.min(100, Math.round(state.bgBeatLevel * 100) + inc));
+          state.bgBeatLevel = nextPct / 100;
+          bgBeatSlider.value = String(nextPct);
+          bgBeatVal.textContent = `${nextPct}%`;
+          actions.push(`Daf / Zikr beat ab ${nextPct}% set hai.`);
+        }
+
+        if (q.includes('durood') || q.includes('mehfil')) {
+          razaMoodSelect.value = 'durood_mehfil';
+          state.razaMood = 'durood_mehfil';
+          actions.push('Mood Durood & Zikr par set kiya gaya.');
+        } else if (q.includes('kalam')) {
+          razaMoodSelect.value = 'ruhani_kalam';
+          state.razaMood = 'ruhani_kalam';
+          actions.push('Mood Ruhani Kalam par set kiya gaya.');
+        }
+
+        if (!actions.length) {
+          actions.push('Awaaz clear rakhne ke liye Anti-Hiss filter on rakhein aur headphones ka istemal karein.');
+          actions.push('Recording ya upload ke baad Auto-Edit dabane par silence trim, EQ, pad aur daf automatic lag jate hain.');
+        }
+
+        applyLiveAudioParams();
+        renderRazaLogItems(`✨ Raza AI Reply ("${rawPrompt}"):`, actions);
+        razaAskInput.value = '';
+      }
+
+      razaAskBtn.addEventListener('click', handleRazaAdvisorPrompt);
+      razaAskInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          handleRazaAdvisorPrompt();
+        }
+      });
+
+      // ======================================================================
+      // 8. PLAY MASTER & WAV EXPORT
+      // ======================================================================
+<!-- ... existing code ... -->
+      // Initialize UI
+      updateRecControls();
+      refreshAudioDevices();
+      setStatus('Plug in headphones, then start the microphone.', false);
+    })();
+  </script>
+</body>
+</html>
+```
