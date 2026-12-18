@@ -1,0 +1,1397 @@
+```html
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>LOVE WEBSITE – GULISHTA ❤️ | Raza &amp; Gulishta</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,600&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#080306',
+            velvet: '#190610',
+            crimson: '#b91c3c',
+            rose: '#e11d48',
+            rosegold: '#eab39c',
+            blush: '#fbcfe8'
+          },
+          fontFamily: {
+            display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            urdu: ['"Noto Nastaliq Urdu"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          },
+          boxShadow: {
+            rosegold: '0 0 28px rgba(234, 179, 156, 0.24), 0 14px 36px rgba(0, 0, 0, 0.65)',
+            crimson: '0 0 32px rgba(225, 29, 72, 0.42)'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg-dark: #080306;
+      --rose-glow: rgba(225, 29, 72, 0.35);
+      --gold-glow: rgba(234, 179, 156, 0.35);
+    }
+
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(185, 28, 60, 0.28), transparent 52%),
+        radial-gradient(circle at 85% 25%, rgba(234, 179, 156, 0.14), transparent 45%),
+        linear-gradient(180deg, #14050d 0%, #080306 55%, #0c0308 100%);
+      color: #fff1f5;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    #flowerCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .glass-panel {
+      background: linear-gradient(160deg, rgba(38, 10, 24, 0.84), rgba(14, 4, 10, 0.92));
+      border: 1px solid rgba(234, 179, 156, 0.32);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .glow-text {
+      text-shadow: 0 0 24px rgba(244, 63, 94, 0.65), 0 0 46px rgba(234, 179, 156, 0.35);
+    }
+
+    .urdu-poetry {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      direction: rtl;
+      line-height: 2.35;
+      text-align: center;
+    }
+
+    .screen {
+      display: none;
+      opacity: 0;
+      transform: translateY(18px) scale(0.985);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+      position: relative;
+      z-index: 20;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    .screen.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .unlock-overlay {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    .unlock-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    @keyframes pulseRing {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(234, 179, 156, 0.45); }
+      50% { transform: scale(1.03); box-shadow: 0 0 0 14px rgba(234, 179, 156, 0); }
+    }
+
+    .pulse-rosegold {
+      animation: pulseRing 2.6s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="min-h-[100dvh] selection:bg-rose-500/40 selection:text-white">
+  <!-- Flower Rain & Sparkles Canvas -->
+  <canvas id="flowerCanvas" aria-hidden="true"></canvas>
+
+  <!-- Top Controls: Music, WhatsApp, Firebase Setup, Admin Lock -->
+  <header class="fixed top-3 left-0 right-0 z-40 mx-auto flex max-w-md items-center justify-between px-3">
+    <div class="flex items-center gap-1.5">
+      <button
+        id="musicToggleBtn"
+        type="button"
+        aria-pressed="false"
+        class="glass-panel flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-pink-100 shadow-rosegold transition hover:border-rosegold/70"
+      >
+        <span id="musicIcon">🎵</span>
+        <span id="musicLabel">Music Off</span>
+      </button>
+      <a
+        id="whatsappShareBtn"
+        href="#"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="glass-panel flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-medium text-emerald-200 transition hover:border-emerald-300/60"
+      >
+        <span>WhatsApp</span>
+      </a>
+    </div>
+
+    <div class="flex items-center gap-1.5">
+      <span
+        id="cloudStatusBadge"
+        class="rounded-full border border-amber-400/40 bg-amber-950/60 px-2.5 py-1 text-[11px] text-amber-200"
+      >
+        Setup Required
+      </span>
+      <button
+        id="openFirebaseSetupBtn"
+        type="button"
+        title="Firebase Cloud Setup"
+        class="glass-panel rounded-full px-2.5 py-1.5 text-xs text-rosegold transition hover:border-rosegold/70"
+      >
+        ⚙️
+      </button>
+      <button
+        id="adminLockBtn"
+        type="button"
+        title="Admin Studio"
+        class="glass-panel rounded-full px-2.5 py-1.5 text-xs text-rosegold transition hover:border-rosegold/70"
+      >
+        🔒
+      </button>
+    </div>
+  </header>
+
+  <!-- Screen Progress Dots -->
+  <div class="fixed top-14 left-0 right-0 z-30 flex items-center justify-center gap-2 pointer-events-none">
+    <span id="dot1" class="h-1.5 w-6 rounded-full bg-rosegold transition-all duration-300"></span>
+    <span id="dot2" class="h-1.5 w-2 rounded-full bg-white/25 transition-all duration-300"></span>
+    <span id="dot3" class="h-1.5 w-2 rounded-full bg-white/25 transition-all duration-300"></span>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div id="toastWrap" class="fixed bottom-4 left-1/2 z-[95] flex w-[92vw] max-w-sm -translate-x-1/2 flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Unlock Transition Overlay -->
+  <div id="unlockOverlay" class="unlock-overlay fixed inset-0 z-50 flex flex-col items-center justify-center bg-black/90 backdrop-blur-md">
+    <div class="text-5xl animate-pulse">🌹</div>
+    <p class="mt-3 font-display text-2xl text-rosegold">Unlocking Gulishta's World...</p>
+  </div>
+
+  <!-- =========================================================
+       SCREEN 1: PHONE POWER-ON WELCOME SCREEN
+       ========================================================= -->
+  <section id="screen1" class="screen active visible relative flex min-h-[100dvh] w-full flex-col items-center justify-between px-5 pt-24 pb-10 text-center">
+    <div class="w-full max-w-sm space-y-2 text-xs tracking-[0.22em] text-rosegold/85 uppercase">
+      <p>Raza &amp; Gulishta • Lock Screen</p>
+      <p class="text-[11px] text-pink-200/60">Tap below to unlock</p>
+    </div>
+
+    <div class="glass-panel pulse-rosegold my-auto w-full max-w-sm rounded-[2.25rem] px-6 py-10 shadow-rosegold">
+      <div class="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full border border-rosegold/50 bg-rose-950/60 text-3xl shadow-crimson">
+        ❤️
+      </div>
+      <p class="text-xs font-semibold tracking-[0.28em] text-rosegold uppercase">LOVE WEBSITE ❤️</p>
+      <h1 class="mt-3 font-display text-5xl font-bold tracking-wide text-white glow-text">GULISHTA</h1>
+      <p class="mt-3 font-display text-2xl italic text-blush">WELCOME ❤️</p>
+      <div class="mt-6 flex items-center justify-center gap-2 text-xs text-pink-200/75">
+        <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+        <span>Luxury Edition • Ready</span>
+      </div>
+    </div>
+
+    <div class="w-full max-w-sm space-y-3">
+      <button
+        id="openMyHeartBtn"
+        type="button"
+        class="w-full rounded-full bg-gradient-to-r from-crimson via-rose to-rosegold px-6 py-4 text-base font-semibold tracking-wide text-white shadow-crimson transition active:scale-[0.98]"
+      >
+        OPEN MY HEART ❤️
+      </button>
+      <p class="text-[11px] text-pink-200/55">Music starts only when you tap the Music button above.</p>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SCREEN 2: FLOWER RAIN & ISLAMIC-FRIENDLY URDU POETRY
+       ========================================================= -->
+  <section id="screen2" class="screen relative flex min-h-[100dvh] w-full flex-col items-center justify-between px-4 pt-24 pb-10 text-center">
+    <div class="w-full max-w-md space-y-5">
+      <div class="glass-panel rounded-[2rem] p-6 shadow-rosegold space-y-5">
+        <div class="text-xl tracking-widest">🌹🌸🌺🌷🌹</div>
+        <h2 class="font-display text-4xl font-bold text-white glow-text sm:text-5xl">
+          I LOVE YOU GULISHTA ❤️
+        </h2>
+        <div class="h-px w-28 mx-auto bg-gradient-to-r from-transparent via-rosegold to-transparent"></div>
+
+        <div class="space-y-2">
+          <p class="urdu-poetry text-lg font-semibold text-rosegold">خاص شاعری: رضا اور گلشتا کے نام</p>
+          <div class="urdu-poetry space-y-2 rounded-2xl border border-rosegold/20 bg-black/45 px-4 py-5 text-base text-pink-50 sm:text-lg">
+            <p>رضا کے دل میں تمہاری خوشی کا خیال رہے</p>
+            <p>گلشتا، تمہارے لبوں پر ہمیشہ مسکراہٹ رہے</p>
+            <p>تمہاری زندگی میں خوشیوں کے پھول کھلتے رہیں</p>
+            <p>ہر قدم پر کامیابی کے راستے ملتے رہیں</p>
+            <p>تمہاری خوشی کے لیے ہر دعا میں ہاتھ اٹھاؤں</p>
+            <p>اللہ سے تمہاری سلامتی اور بھلائی مانگوں</p>
+            <p>رضا کی یہی دعا ہے، تم ہمیشہ خوش رہو</p>
+            <p>اللہ کی رحمتوں کے سائے میں ہر دم رہو</p>
+          </div>
+        </div>
+      </div>
+
+      <button
+        id="openNextSurpriseBtn"
+        type="button"
+        class="w-full rounded-full bg-gradient-to-r from-crimson via-rose to-rosegold px-6 py-4 text-base font-semibold tracking-wide text-white shadow-crimson transition active:scale-[0.98]"
+      >
+        OPEN NEXT SURPRISE 🌹
+      </button>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SCREEN 3: FEATURED FRAME & PUBLIC PHOTO SHARING GALLERY
+       ========================================================= -->
+  <section id="screen3" class="screen relative flex min-h-[100dvh] w-full flex-col items-center px-4 pt-24 pb-16 text-center">
+    <div class="w-full max-w-md space-y-5">
+      <!-- Featured Photo Frame -->
+      <div class="glass-panel rounded-[2rem] p-4 shadow-rosegold space-y-4">
+        <div class="flex items-center justify-between px-1 text-[11px] text-rosegold/90">
+          <span>🌹🌸🌺 FLOWER RAIN 🌺🌸🌹</span>
+          <span id="featuredSyncBadge" class="text-pink-100/75">Default Frame</span>
+        </div>
+
+        <button
+          id="photoFrameTrigger"
+          type="button"
+          class="group relative block w-full overflow-hidden rounded-3xl border-2 border-rosegold/70 bg-black/60 shadow-rosegold focus:outline-none"
+        >
+          <img
+            id="galleryPhotoImg"
+            src="./22670.png"
+            alt="Raza and Gulishta"
+            class="aspect-[4/5] w-full object-cover transition duration-500 group-hover:scale-[1.02]"
+          />
+          <span class="absolute bottom-3 right-3 rounded-full bg-black/75 px-3 py-1 text-[11px] text-pink-100 backdrop-blur-sm">
+            Full Screen
+          </span>
+        </button>
+
+        <div class="flex items-center justify-between px-1 text-left text-xs text-pink-100/85">
+          <span id="featuredUploaderText" class="font-semibold text-white">Raza &amp; Gulishta</span>
+          <span id="featuredDateText" class="text-[11px] text-rosegold/85">Featured Memory</span>
+        </div>
+
+        <div class="space-y-2 pt-1">
+          <h3 class="font-display text-3xl font-bold text-white glow-text">
+            I LOVE YOU GULISHTA ❤️
+          </h3>
+          <div class="urdu-poetry space-y-1 text-base text-pink-100 sm:text-lg">
+            <p>رضا کی دعا ہے تمہاری زندگی خوشیوں سے سجی رہے</p>
+            <p>گلشتا، تمہارے ہر صبح نئی مسکراہٹ لیے رہے</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Public Photo Sharing Upload Box -->
+      <div class="glass-panel rounded-[2rem] p-5 shadow-rosegold space-y-3.5 text-left">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h4 class="font-display text-2xl font-bold text-white">Public Photo Gallery</h4>
+            <p id="publicGalleryMeta" class="text-[11px] text-rosegold/85">Shared live across all phones &amp; computers</p>
+          </div>
+          <span id="uploadPolicyBadge" class="rounded-full border border-emerald-400/40 bg-emerald-950/60 px-2.5 py-0.5 text-[10px] text-emerald-200">
+            Open Uploads
+          </span>
+        </div>
+
+        <div id="firebaseNoticeBox" class="rounded-2xl border border-amber-400/35 bg-amber-950/35 p-3 text-[11px] leading-relaxed text-amber-100">
+          Firebase Storage &amp; Firestore are the primary storage. Tap <strong class="text-white">⚙️</strong> to add your Firebase config so every visitor on any device sees uploaded photos in real time.
+        </div>
+
+        <form id="publicUploadForm" class="space-y-2.5">
+          <input
+            id="uploaderNameInput"
+            type="text"
+            maxlength="40"
+            placeholder="Your name (optional — defaults to Guest)"
+            class="w-full rounded-2xl border border-rosegold/35 bg-black/65 px-4 py-2.5 text-xs text-white placeholder:text-pink-200/40 focus:border-rosegold focus:outline-none"
+          />
+          <div class="flex items-center gap-2">
+            <label class="flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-2xl border border-dashed border-rosegold/55 bg-black/50 px-3 py-2.5 text-xs text-pink-100 transition hover:border-rosegold">
+              <span>📷</span>
+              <span id="publicFileLabel" class="truncate">Choose JPG/PNG/WebP (max 8MB)</span>
+              <input id="publicFileInput" type="file" accept="image/jpeg,image/png,image/webp" class="hidden" />
+            </label>
+            <button
+              id="publicUploadBtn"
+              type="submit"
+              class="rounded-2xl bg-gradient-to-r from-crimson via-rose to-rosegold px-4 py-2.5 text-xs font-semibold text-white shadow-crimson transition active:scale-95 disabled:opacity-50"
+            >
+              Upload
+            </button>
+          </div>
+        </form>
+
+        <!-- Upload Progress Bar -->
+        <div id="uploadProgressWrap" class="hidden space-y-1">
+          <div class="h-2 w-full overflow-hidden rounded-full bg-white/10">
+            <div id="uploadProgressBar" class="h-full w-0 rounded-full bg-gradient-to-r from-crimson to-rosegold transition-all duration-200"></div>
+          </div>
+          <p id="uploadStatusText" class="text-[11px] text-pink-200/85"></p>
+        </div>
+
+        <!-- Common Public Photo Grid -->
+        <div id="publicGalleryGrid" class="grid grid-cols-2 gap-3 pt-1"></div>
+      </div>
+
+      <button
+        id="replayFromStartBtn"
+        type="button"
+        class="w-full rounded-full border border-rosegold/40 bg-white/5 px-5 py-3 text-xs font-medium text-pink-100 transition hover:bg-white/10"
+      >
+        ↺ Back to Welcome Screen
+      </button>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       FULL-SCREEN LIGHTBOX MODAL
+       ========================================================= -->
+  <div id="lightboxModal" class="fixed inset-0 z-[85] hidden flex-col items-center justify-center bg-black/95 backdrop-blur-md p-4">
+    <div class="flex w-full max-w-xl items-center justify-between pb-3 text-left">
+      <div>
+        <p id="lightboxUploader" class="text-sm font-semibold text-white">Raza &amp; Gulishta</p>
+        <p id="lightboxDate" class="text-[11px] text-rosegold/85"></p>
+      </div>
+      <button id="closeLightboxBtn" type="button" class="rounded-full border border-white/25 bg-white/10 px-3.5 py-1.5 text-xs text-white">
+        ✕ Close
+      </button>
+    </div>
+    <div class="flex max-h-[70vh] w-full max-w-xl items-center justify-center overflow-hidden rounded-3xl border border-rosegold/40 bg-black">
+      <img id="lightboxImg" src="" alt="Full view" class="max-h-[70vh] w-auto object-contain" />
+    </div>
+    <div class="mt-4 flex w-full max-w-xl items-center gap-2.5">
+      <a
+        id="lightboxDownloadBtn"
+        href="#"
+        download="gulishta-photo.jpg"
+        class="flex-1 rounded-full border border-rosegold/50 bg-white/10 py-2.5 text-center text-xs font-semibold text-pink-50 hover:bg-white/15"
+      >
+        ⬇ Download
+      </a>
+      <button
+        id="lightboxShareBtn"
+        type="button"
+        class="flex-1 rounded-full bg-gradient-to-r from-crimson via-rose to-rosegold py-2.5 text-xs font-semibold text-white"
+      >
+        ↗ Share
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       ADMIN STUDIO MODAL (PASSWORD-ONLY UI + FIREBASE AUTH)
+       ========================================================= -->
+  <div id="adminModal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+    <div class="glass-panel w-full max-w-sm rounded-3xl p-5 space-y-4 text-left shadow-rosegold">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="font-display text-2xl font-bold text-white">Admin Studio</h3>
+          <p class="text-[11px] text-rosegold/80">Firebase Auth • Moderation</p>
+        </div>
+        <button id="closeAdminModalBtn" type="button" class="rounded-full border border-white/20 px-3 py-1 text-xs text-pink-100">✕</button>
+      </div>
+
+      <div id="adminLoginForm" class="space-y-3">
+        <div class="rounded-2xl border border-rosegold/25 bg-black/50 p-3 text-[11px] leading-relaxed text-pink-100/80">
+          Signs in via Firebase Auth using <span class="text-rosegold">razabookstore9690@gmail.com</span>.
+        </div>
+        <input
+          id="adminPasswordInput"
+          type="password"
+          placeholder="Enter Admin Password"
+          class="w-full rounded-2xl border border-rosegold/35 bg-black/65 px-4 py-3 text-sm text-white placeholder:text-pink-200/40 focus:border-rosegold focus:outline-none"
+        />
+        <button
+          id="adminLoginSubmitBtn"
+          type="button"
+          class="w-full rounded-full bg-gradient-to-r from-crimson via-rose to-rosegold py-3 text-sm font-semibold text-white shadow-crimson"
+        >
+          Unlock Admin
+        </button>
+      </div>
+
+      <div id="adminUnlockedPanel" class="hidden space-y-3">
+        <div class="rounded-2xl border border-emerald-400/35 bg-emerald-950/35 p-3 text-xs text-emerald-100">
+          Admin unlocked. Delete buttons are now visible on gallery cards.
+        </div>
+        <button
+          id="toggleUploadsBtn"
+          type="button"
+          class="w-full rounded-2xl border border-rosegold/45 bg-white/10 py-2.5 text-xs font-semibold text-pink-50 hover:bg-white/15"
+        >
+          Pause Public Uploads
+        </button>
+        <button
+          id="adminLogoutBtn"
+          type="button"
+          class="w-full rounded-full border border-white/20 bg-white/5 py-2.5 text-xs font-medium text-pink-100 hover:bg-white/10"
+        >
+          Lock &amp; Sign Out
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       ADMIN DELETE CONFIRMATION MODAL
+       ========================================================= -->
+  <div id="deleteConfirmModal" class="fixed inset-0 z-[90] hidden items-center justify-center bg-black/90 backdrop-blur-md p-4">
+    <div class="glass-panel w-full max-w-sm rounded-3xl p-5 space-y-4 text-left shadow-rosegold">
+      <div>
+        <h3 class="font-display text-2xl font-bold text-white">Delete Photo?</h3>
+        <p class="text-xs text-pink-100/80">This removes the photo from Firestore &amp; Cloud Storage for all visitors.</p>
+      </div>
+      <p id="deleteTargetText" class="rounded-2xl border border-rosegold/25 bg-black/50 p-3 text-xs text-rosegold"></p>
+      <div class="flex items-center gap-2">
+        <button id="cancelDeleteBtn" type="button" class="flex-1 rounded-full border border-white/20 bg-white/5 py-2.5 text-xs text-pink-100">
+          Cancel
+        </button>
+        <button id="confirmDeleteBtn" type="button" class="flex-1 rounded-full bg-gradient-to-r from-rose-700 to-crimson py-2.5 text-xs font-semibold text-white">
+          Confirm Delete
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       FIREBASE CONFIG SETUP MODAL
+       ========================================================= -->
+  <div id="firebaseSetupModal" class="fixed inset-0 z-[82] hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+    <div class="glass-panel w-full max-w-md rounded-3xl p-5 space-y-3 text-left shadow-rosegold">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="font-display text-2xl font-bold text-white">Firebase Setup</h3>
+          <p class="text-[11px] text-rosegold/80">Paste project JSON for real-time multi-device sync</p>
+        </div>
+        <button id="closeFirebaseSetupBtn" type="button" class="rounded-full border border-white/20 px-3 py-1 text-xs text-pink-100">✕</button>
+      </div>
+      <textarea
+        id="firebaseConfigInput"
+        rows="7"
+        placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","storageBucket":"...","appId":"..."}'
+        class="w-full rounded-2xl border border-rosegold/30 bg-black/65 p-3 font-mono text-xs text-pink-50 focus:border-rosegold focus:outline-none"
+      ></textarea>
+      <div class="flex items-center gap-2">
+        <button
+          id="saveFirebaseConfigBtn"
+          type="button"
+          class="flex-1 rounded-full bg-gradient-to-r from-crimson via-rose to-rosegold py-2.5 text-xs font-semibold text-white"
+        >
+          Save &amp; Connect
+        </button>
+        <button
+          id="clearFirebaseConfigBtn"
+          type="button"
+          class="rounded-full border border-white/20 bg-white/5 px-4 py-2.5 text-xs text-pink-100"
+        >
+          Clear
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp, getApps } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js';
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js';
+    import {
+      getFirestore,
+      doc,
+      setDoc,
+      deleteDoc,
+      collection,
+      addDoc,
+      onSnapshot,
+      serverTimestamp
+    } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js';
+    import {
+      getStorage,
+      ref,
+      uploadBytesResumable,
+      getDownloadURL,
+      deleteObject
+    } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-storage.js';
+
+    // ---------------------------------------------------------
+    // 1. CONSTANTS & SVG FALLBACK
+    // ---------------------------------------------------------
+    const ADMIN_EMAIL = 'razabookstore9690@gmail.com';
+    const DEFAULT_PHOTO_URL = './22670.png';
+    const FALLBACK_SVG_URL =
+      'data:image/svg+xml;charset=utf-8,' +
+      encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#1e0713"/>
+              <stop offset="55%" stop-color="#450e28"/>
+              <stop offset="100%" stop-color="#110309"/>
+            </linearGradient>
+          </defs>
+          <rect width="600" height="750" fill="url(#g)"/>
+          <rect x="28" y="28" width="544" height="694" rx="34" fill="none" stroke="#eab39c" stroke-opacity="0.6" stroke-width="3"/>
+          <text x="300" y="345" text-anchor="middle" font-size="86">🌹</text>
+          <text x="300" y="428" text-anchor="middle" fill="#fff1f5" font-family="Georgia, serif" font-size="36">Raza &amp; Gulishta</text>
+          <text x="300" y="476" text-anchor="middle" fill="#eab39c" font-family="sans-serif" font-size="18">Shared Memories Gallery</text>
+        </svg>`
+      );
+
+    const PUBLIC_PHOTOS_COLLECTION = 'public_photos';
+    const SETTINGS_COLLECTION = 'site_settings';
+    const GALLERY_SETTINGS_DOC = 'public_gallery';
+    const CONFIG_STORAGE_KEY = 'gulishta_firebase_config_v1';
+    const MAX_FILE_BYTES = 8 * 1024 * 1024;
+    const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
+
+    // ---------------------------------------------------------
+    // 2. TOAST & STATUS HELPERS
+    // ---------------------------------------------------------
+    const toastWrap = document.getElementById('toastWrap');
+    const cloudStatusBadge = document.getElementById('cloudStatusBadge');
+
+    function showToast(msg, tone = 'info') {
+      const el = document.createElement('div');
+      el.className =
+        tone === 'error'
+          ? 'rounded-2xl border border-rose-400/50 bg-rose-950/95 px-4 py-2.5 text-xs text-rose-100 shadow-lg backdrop-blur-md'
+          : 'rounded-2xl border border-rosegold/45 bg-black/90 px-4 py-2.5 text-xs text-pink-50 shadow-lg backdrop-blur-md';
+      el.textContent = msg;
+      toastWrap.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.35s ease';
+        setTimeout(() => el.remove(), 350);
+      }, 3400);
+    }
+
+    function setCloudBadge(text, tone = 'warn') {
+      cloudStatusBadge.textContent = text;
+      cloudStatusBadge.className =
+        tone === 'live'
+          ? 'rounded-full border border-emerald-400/40 bg-emerald-950/60 px-2.5 py-1 text-[11px] text-emerald-200'
+          : 'rounded-full border border-amber-400/40 bg-amber-950/60 px-2.5 py-1 text-[11px] text-amber-200';
+    }
+
+    // ---------------------------------------------------------
+    // 3. WHATSAPP SHARE & USER-INITIATED MUSIC
+    // ---------------------------------------------------------
+    const whatsappShareBtn = document.getElementById('whatsappShareBtn');
+    whatsappShareBtn.href = `https://wa.me/?text=${encodeURIComponent(
+      `LOVE WEBSITE – GULISHTA ❤️\nRaza & Gulishta Public Photo Gallery:\n${window.location.href}`
+    )}`;
+
+    const musicToggleBtn = document.getElementById('musicToggleBtn');
+    const musicIcon = document.getElementById('musicIcon');
+    const musicLabel = document.getElementById('musicLabel');
+    let audioCtx = null;
+    let musicTimer = null;
+    let isMusicPlaying = false;
+
+    function playSoftTone(freq) {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.032, now + 0.22);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.5);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 1.55);
+    }
+
+    musicToggleBtn.addEventListener('click', () => {
+      if (isMusicPlaying) {
+        clearInterval(musicTimer);
+        musicTimer = null;
+        isMusicPlaying = false;
+        musicToggleBtn.setAttribute('aria-pressed', 'false');
+        musicIcon.textContent = '🎵';
+        musicLabel.textContent = 'Music Off';
+        showToast('Background music paused');
+      } else {
+        const notes = [261.63, 329.63, 392.0, 493.88, 392.0, 329.63];
+        let i = 0;
+        playSoftTone(notes[0]);
+        musicTimer = setInterval(() => {
+          i = (i + 1) % notes.length;
+          playSoftTone(notes[i]);
+        }, 1700);
+        isMusicPlaying = true;
+        musicToggleBtn.setAttribute('aria-pressed', 'true');
+        musicIcon.textContent = '🎶';
+        musicLabel.textContent = 'Music On';
+        showToast('Soft background music started 🎶');
+      }
+    });
+
+    // ---------------------------------------------------------
+    // 4. THREE-SCREEN NAVIGATION (ALWAYS STARTS ON SCREEN 1)
+    // ---------------------------------------------------------
+    const screens = {
+      1: document.getElementById('screen1'),
+      2: document.getElementById('screen2'),
+      3: document.getElementById('screen3')
+    };
+    const dots = {
+      1: document.getElementById('dot1'),
+      2: document.getElementById('dot2'),
+      3: document.getElementById('dot3')
+    };
+    const unlockOverlay = document.getElementById('unlockOverlay');
+    let currentScreen = 1;
+
+    function goToScreen(num, withUnlock = false) {
+      if (num === currentScreen) return;
+      const swap = () => {
+        const prev = screens[currentScreen];
+        const next = screens[num];
+        prev.classList.remove('visible');
+        setTimeout(() => {
+          prev.classList.remove('active');
+          next.classList.add('active');
+          requestAnimationFrame(() => requestAnimationFrame(() => next.classList.add('visible')));
+          currentScreen = num;
+          [1, 2, 3].forEach((n) => {
+            dots[n].className =
+              n === num
+                ? 'h-1.5 w-6 rounded-full bg-rosegold transition-all duration-300'
+                : 'h-1.5 w-2 rounded-full bg-white/25 transition-all duration-300';
+          });
+          if (num === 2) setFlowerIntensity(1.2);
+          else if (num === 3) setFlowerIntensity(2.1);
+          else setFlowerIntensity(0.45);
+        }, 220);
+      };
+      if (withUnlock) {
+        unlockOverlay.classList.add('active');
+        setTimeout(() => {
+          swap();
+          setTimeout(() => unlockOverlay.classList.remove('active'), 320);
+        }, 200);
+      } else {
+        swap();
+      }
+    }
+
+    document.getElementById('openMyHeartBtn').addEventListener('click', () => goToScreen(2, true));
+    document.getElementById('openNextSurpriseBtn').addEventListener('click', () => goToScreen(3, false));
+    document.getElementById('replayFromStartBtn').addEventListener('click', () => goToScreen(1, false));
+
+    // ---------------------------------------------------------
+    // 5. FLOWER RAIN CANVAS
+    // ---------------------------------------------------------
+    const flowerCanvas = document.getElementById('flowerCanvas');
+    const fctx = flowerCanvas.getContext('2d');
+    const GLYPHS = ['🌹', '🌸', '🌺', '🌷', '🤍', '✨', '💖'];
+    let petals = [];
+    let flowerIntensity = 0.45;
+
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      flowerCanvas.width = Math.floor(window.innerWidth * dpr);
+      flowerCanvas.height = Math.floor(window.innerHeight * dpr);
+      fctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function makePetal(randomY = false) {
+      return {
+        x: Math.random() * window.innerWidth,
+        y: randomY ? Math.random() * window.innerHeight : -30 - Math.random() * 140,
+        size: 14 + Math.random() * 14,
+        speedY: 1.0 + Math.random() * 1.8,
+        drift: (Math.random() - 0.5) * 0.9,
+        phase: Math.random() * Math.PI * 2,
+        rot: Math.random() * Math.PI * 2,
+        rotSpeed: (Math.random() - 0.5) * 0.03,
+        glyph: GLYPHS[Math.floor(Math.random() * GLYPHS.length)],
+        alpha: 0.55 + Math.random() * 0.4
+      };
+    }
+
+    function setFlowerIntensity(val) {
+      flowerIntensity = val;
+      const target = Math.min(72, Math.round((window.innerWidth < 640 ? 18 : 30) * val));
+      while (petals.length < target) petals.push(makePetal(true));
+      if (petals.length > target) petals.length = target;
+    }
+
+    function renderPetals() {
+      fctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      for (const p of petals) {
+        p.phase += 0.025;
+        p.y += p.speedY * (0.7 + flowerIntensity * 0.45);
+        p.x += p.drift + Math.sin(p.phase) * 0.6;
+        p.rot += p.rotSpeed;
+        if (p.y > window.innerHeight + 40) Object.assign(p, makePetal(false));
+        fctx.save();
+        fctx.globalAlpha = p.alpha;
+        fctx.translate(p.x, p.y);
+        fctx.rotate(p.rot);
+        fctx.font = `${p.size}px serif`;
+        fctx.textAlign = 'center';
+        fctx.textBaseline = 'middle';
+        fctx.fillText(p.glyph, 0, 0);
+        fctx.restore();
+      }
+      requestAnimationFrame(renderPetals);
+    }
+
+    resizeCanvas();
+    setFlowerIntensity(0.45);
+    renderPetals();
+    window.addEventListener('resize', () => {
+      resizeCanvas();
+      setFlowerIntensity(flowerIntensity);
+    });
+
+    // ---------------------------------------------------------
+    // 6. FIREBASE STORAGE + FIRESTORE REAL-TIME PUBLIC GALLERY
+    // ---------------------------------------------------------
+    const galleryPhotoImg = document.getElementById('galleryPhotoImg');
+    const featuredSyncBadge = document.getElementById('featuredSyncBadge');
+    const featuredUploaderText = document.getElementById('featuredUploaderText');
+    const featuredDateText = document.getElementById('featuredDateText');
+    const firebaseNoticeBox = document.getElementById('firebaseNoticeBox');
+    const publicGalleryMeta = document.getElementById('publicGalleryMeta');
+    const publicGalleryGrid = document.getElementById('publicGalleryGrid');
+    const uploadPolicyBadge = document.getElementById('uploadPolicyBadge');
+    const toggleUploadsBtn = document.getElementById('toggleUploadsBtn');
+
+    const publicUploadForm = document.getElementById('publicUploadForm');
+    const uploaderNameInput = document.getElementById('uploaderNameInput');
+    const publicFileInput = document.getElementById('publicFileInput');
+    const publicFileLabel = document.getElementById('publicFileLabel');
+    const publicUploadBtn = document.getElementById('publicUploadBtn');
+    const uploadProgressWrap = document.getElementById('uploadProgressWrap');
+    const uploadProgressBar = document.getElementById('uploadProgressBar');
+    const uploadStatusText = document.getElementById('uploadStatusText');
+
+    const lightboxModal = document.getElementById('lightboxModal');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxUploader = document.getElementById('lightboxUploader');
+    const lightboxDate = document.getElementById('lightboxDate');
+    const lightboxDownloadBtn = document.getElementById('lightboxDownloadBtn');
+    const lightboxShareBtn = document.getElementById('lightboxShareBtn');
+
+    let firebaseApp = null;
+    let auth = null;
+    let db = null;
+    let storage = null;
+    let isFirebaseReady = false;
+    let activeConfig = null;
+    let unsubPhotos = null;
+    let unsubSettings = null;
+    let uploadsEnabled = true;
+    let latestItems = [];
+    let currentLightbox = { url: DEFAULT_PHOTO_URL, uploaderName: 'Raza & Gulishta' };
+    let pendingDelete = null;
+
+    function formatDate(item) {
+      const ms =
+        typeof item?.createdAtMs === 'number'
+          ? item.createdAtMs
+          : typeof item?.createdAt?.toMillis === 'function'
+            ? item.createdAt.toMillis()
+            : null;
+      if (!ms) return 'Live Cloud Photo';
+      try {
+        return new Date(ms).toLocaleDateString(undefined, {
+          day: 'numeric',
+          month: 'short',
+          year: 'numeric'
+        });
+      } catch {
+        return 'Shared Photo';
+      }
+    }
+
+    function openLightbox(url, uploaderName, dateLabel) {
+      const safeUrl = url || FALLBACK_SVG_URL;
+      currentLightbox = { url: safeUrl, uploaderName: uploaderName || 'Guest' };
+      lightboxImg.src = safeUrl;
+      lightboxUploader.textContent = currentLightbox.uploaderName;
+      lightboxDate.textContent = dateLabel || '';
+      lightboxDownloadBtn.href = safeUrl;
+      lightboxModal.classList.remove('hidden');
+      lightboxModal.classList.add('flex');
+    }
+
+    async function sharePhoto(url, uploaderName) {
+      const text = `LOVE WEBSITE – GULISHTA ❤️\nPhoto shared by ${uploaderName || 'Guest'}: ${window.location.href}`;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: 'LOVE WEBSITE – GULISHTA ❤️', text, url: window.location.href });
+          return;
+        } catch (err) {
+          if (err?.name === 'AbortError') return;
+        }
+      }
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(window.location.href).catch(() => {});
+      }
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+      showToast('Share link ready!');
+    }
+
+    function applyUploadPolicy(enabled) {
+      uploadsEnabled = Boolean(enabled);
+      publicUploadBtn.disabled = !uploadsEnabled;
+      publicFileInput.disabled = !uploadsEnabled;
+      if (uploadsEnabled) {
+        uploadPolicyBadge.textContent = 'Open Uploads';
+        uploadPolicyBadge.className =
+          'rounded-full border border-emerald-400/40 bg-emerald-950/60 px-2.5 py-0.5 text-[10px] text-emerald-200';
+        toggleUploadsBtn.textContent = 'Pause Public Uploads';
+      } else {
+        uploadPolicyBadge.textContent = 'Uploads Paused';
+        uploadPolicyBadge.className =
+          'rounded-full border border-amber-400/40 bg-amber-950/60 px-2.5 py-0.5 text-[10px] text-amber-200';
+        toggleUploadsBtn.textContent = 'Enable Public Uploads';
+      }
+    }
+
+    function setFeaturedPhoto(item) {
+      if (!item || !item.url) {
+        galleryPhotoImg.src = DEFAULT_PHOTO_URL;
+        featuredUploaderText.textContent = 'Raza & Gulishta';
+        featuredDateText.textContent = 'Featured Memory';
+        featuredSyncBadge.textContent = isFirebaseReady ? 'Cloud Ready' : 'Default Frame';
+        return;
+      }
+      galleryPhotoImg.src = item.url;
+      featuredUploaderText.textContent = item.uploaderName || 'Guest';
+      featuredDateText.textContent = formatDate(item);
+      featuredSyncBadge.textContent = 'Cloud Live ✓';
+    }
+
+    galleryPhotoImg.addEventListener('error', () => {
+      if (galleryPhotoImg.src !== FALLBACK_SVG_URL) {
+        galleryPhotoImg.src = FALLBACK_SVG_URL;
+      }
+    });
+
+    document.getElementById('photoFrameTrigger').addEventListener('click', () => {
+      const top = latestItems[0];
+      openLightbox(
+        galleryPhotoImg.src || FALLBACK_SVG_URL,
+        top?.uploaderName || 'Raza & Gulishta',
+        top ? formatDate(top) : 'Featured Memory'
+      );
+    });
+
+    document.getElementById('closeLightboxBtn').addEventListener('click', () => {
+      lightboxModal.classList.add('hidden');
+      lightboxModal.classList.remove('flex');
+    });
+
+    lightboxShareBtn.addEventListener('click', () => {
+      sharePhoto(currentLightbox.url, currentLightbox.uploaderName);
+    });
+
+    // Delete confirmation modal
+    const deleteConfirmModal = document.getElementById('deleteConfirmModal');
+    const deleteTargetText = document.getElementById('deleteTargetText');
+    const confirmDeleteBtn = document.getElementById('confirmDeleteBtn');
+
+    function openDeleteModal(item) {
+      if (!isFirebaseReady || !auth?.currentUser) {
+        showToast('Sign in as Admin first to delete photos.', 'error');
+        return;
+      }
+      pendingDelete = item;
+      deleteTargetText.textContent = `${item.uploaderName || 'Guest'} • ${formatDate(item)}`;
+      deleteConfirmModal.classList.remove('hidden');
+      deleteConfirmModal.classList.add('flex');
+    }
+
+    document.getElementById('cancelDeleteBtn').addEventListener('click', () => {
+      pendingDelete = null;
+      deleteConfirmModal.classList.add('hidden');
+      deleteConfirmModal.classList.remove('flex');
+    });
+
+    confirmDeleteBtn.addEventListener('click', async () => {
+      if (!pendingDelete || !isFirebaseReady || !db) return;
+      const target = pendingDelete;
+      confirmDeleteBtn.disabled = true;
+      confirmDeleteBtn.textContent = 'Deleting...';
+      try {
+        await deleteDoc(doc(db, PUBLIC_PHOTOS_COLLECTION, target.id));
+        if (target.storagePath && storage) {
+          try {
+            await deleteObject(ref(storage, target.storagePath));
+          } catch (storageErr) {
+            console.warn('Storage delete warning:', storageErr);
+          }
+        }
+        deleteConfirmModal.classList.add('hidden');
+        deleteConfirmModal.classList.remove('flex');
+        pendingDelete = null;
+        showToast('Photo removed from cloud gallery.');
+      } catch (err) {
+        console.error('Delete failed:', err);
+        showToast('Could not delete photo. Check Firebase Auth & rules.', 'error');
+      } finally {
+        confirmDeleteBtn.disabled = false;
+        confirmDeleteBtn.textContent = 'Confirm Delete';
+      }
+    });
+
+    function renderGallery(items) {
+      publicGalleryGrid.innerHTML = '';
+      if (!items.length) {
+        const empty = document.createElement('div');
+        empty.className =
+          'col-span-2 rounded-2xl border border-rosegold/20 bg-black/45 p-4 text-center text-xs text-pink-200/75';
+        empty.textContent = isFirebaseReady
+          ? 'No shared photos yet. Be the first visitor to upload!'
+          : 'Add your Firebase config via ⚙️ to enable the shared cloud gallery.';
+        publicGalleryGrid.appendChild(empty);
+        return;
+      }
+
+      const isAdmin = Boolean(isFirebaseReady && auth?.currentUser);
+
+      items.forEach((item) => {
+        const card = document.createElement('article');
+        card.className = 'overflow-hidden rounded-2xl border border-rosegold/30 bg-black/60 flex flex-col';
+
+        const imgBtn = document.createElement('button');
+        imgBtn.type = 'button';
+        imgBtn.className = 'block aspect-square w-full overflow-hidden focus:outline-none';
+        const img = document.createElement('img');
+        img.src = item.url;
+        img.alt = item.uploaderName || 'Guest';
+        img.loading = 'lazy';
+        img.className = 'h-full w-full object-cover transition duration-300 hover:scale-105';
+        img.addEventListener('error', () => {
+          img.src = FALLBACK_SVG_URL;
+        });
+        imgBtn.appendChild(img);
+        imgBtn.addEventListener('click', () => openLightbox(item.url, item.uploaderName || 'Guest', formatDate(item)));
+        card.appendChild(imgBtn);
+
+        const body = document.createElement('div');
+        body.className = 'p-2.5 space-y-2 text-left';
+
+        const nameEl = document.createElement('p');
+        nameEl.className = 'truncate text-xs font-semibold text-white';
+        nameEl.textContent = item.uploaderName || 'Guest';
+
+        const dateEl = document.createElement('p');
+        dateEl.className = 'text-[10px] text-rosegold/80';
+        dateEl.textContent = formatDate(item);
+
+        const actions = document.createElement('div');
+        actions.className = 'flex items-center gap-1.5';
+
+        const dl = document.createElement('a');
+        dl.href = item.url;
+        dl.download = `gulishta-${item.id || 'photo'}.jpg`;
+        dl.className = 'flex-1 rounded-lg border border-white/15 bg-white/5 py-1 text-center text-[10px] text-pink-100 hover:bg-white/10';
+        dl.textContent = '⬇ Save';
+
+        const sh = document.createElement('button');
+        sh.type = 'button';
+        sh.className = 'flex-1 rounded-lg border border-rosegold/35 bg-rosegold/15 py-1 text-[10px] text-rosegold hover:bg-rosegold/25';
+        sh.textContent = '↗ Share';
+        sh.addEventListener('click', () => sharePhoto(item.url, item.uploaderName));
+
+        actions.appendChild(dl);
+        actions.appendChild(sh);
+
+        if (isAdmin && item.id) {
+          const del = document.createElement('button');
+          del.type = 'button';
+          del.title = 'Delete photo';
+          del.className = 'rounded-lg border border-rose-400/45 bg-rose-950/75 px-2 py-1 text-[10px] text-rose-100 hover:bg-rose-900';
+          del.textContent = '🗑';
+          del.addEventListener('click', () => openDeleteModal(item));
+          actions.appendChild(del);
+        }
+
+        body.appendChild(nameEl);
+        body.appendChild(dateEl);
+        body.appendChild(actions);
+        card.appendChild(body);
+        publicGalleryGrid.appendChild(card);
+      });
+    }
+
+    function compressImage(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const maxDim = 1280;
+            let { width, height } = img;
+            if (width > maxDim || height > maxDim) {
+              if (width > height) {
+                height = Math.round((height * maxDim) / width);
+                width = maxDim;
+              } else {
+                width = Math.round((width * maxDim) / height);
+                height = maxDim;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+            canvas.toBlob(
+              (blob) => (blob ? resolve(blob) : reject(new Error('Compression failed'))),
+              'image/jpeg',
+              0.82
+            );
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    publicFileInput.addEventListener('change', () => {
+      const f = publicFileInput.files?.[0];
+      publicFileLabel.textContent = f ? f.name : 'Choose JPG/PNG/WebP (max 8MB)';
+    });
+
+    publicUploadForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!uploadsEnabled) {
+        showToast('Public uploads are currently paused by Admin.', 'error');
+        return;
+      }
+      if (!isFirebaseReady || !db || !storage) {
+        showToast('Please configure Firebase via ⚙️ first so all visitors can see photos.', 'error');
+        return;
+      }
+      const file = publicFileInput.files?.[0];
+      if (!file) {
+        showToast('Please select a photo first.', 'error');
+        return;
+      }
+      if (!ALLOWED_TYPES.includes(file.type)) {
+        showToast('Only JPG, PNG, or WebP images are allowed.', 'error');
+        return;
+      }
+      if (file.size > MAX_FILE_BYTES) {
+        showToast('Photo must be 8 MB or smaller.', 'error');
+        return;
+      }
+
+      const uploaderName = (uploaderNameInput.value || '').trim().slice(0, 40) || 'Guest';
+      const createdAtMs = Date.now();
+
+      publicUploadBtn.disabled = true;
+      uploadProgressWrap.classList.remove('hidden');
+      uploadProgressBar.style.width = '18%';
+      uploadStatusText.textContent = 'Compressing photo...';
+
+      try {
+        const compressed = await compressImage(file);
+        const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+        const storagePath = `public_photos/${createdAtMs}_${safeName}.jpg`;
+        const storageRef = ref(storage, storagePath);
+
+        const downloadUrl = await new Promise((resolve, reject) => {
+          const task = uploadBytesResumable(storageRef, compressed, { contentType: 'image/jpeg' });
+          task.on(
+            'state_changed',
+            (snap) => {
+              const pct = 18 + Math.round((snap.bytesTransferred / snap.totalBytes) * 68);
+              uploadProgressBar.style.width = `${pct}%`;
+              uploadStatusText.textContent = `Uploading to Firebase Storage... ${pct}%`;
+            },
+            reject,
+            async () => resolve(await getDownloadURL(task.snapshot.ref))
+          );
+        });
+
+        await addDoc(collection(db, PUBLIC_PHOTOS_COLLECTION), {
+          url: downloadUrl,
+          storagePath,
+          uploaderName,
+          createdAt: serverTimestamp(),
+          createdAtMs
+        });
+
+        uploadProgressBar.style.width = '100%';
+        uploadStatusText.textContent = 'Uploaded! Visible to all visitors in real time.';
+        uploaderNameInput.value = '';
+        publicFileInput.value = '';
+        publicFileLabel.textContent = 'Choose JPG/PNG/WebP (max 8MB)';
+        showToast(`Photo by ${uploaderName} is now live!`);
+      } catch (err) {
+        console.error('Upload error:', err);
+        uploadStatusText.textContent = 'Upload failed. Verify Firebase Storage & Firestore rules.';
+        showToast('Upload failed. Check Firebase rules.', 'error');
+      } finally {
+        publicUploadBtn.disabled = !uploadsEnabled;
+      }
+    });
+
+    // ---------------------------------------------------------
+    // 7. FIREBASE CONFIG RESOLUTION & REAL-TIME LISTENERS
+    // ---------------------------------------------------------
+    function parseConfig(raw) {
+      if (!raw) return null;
+      if (typeof raw === 'object') return raw;
+      try {
+        return JSON.parse(String(raw).trim());
+      } catch {
+        return null;
+      }
+    }
+
+    function validConfig(cfg) {
+      return Boolean(cfg && cfg.apiKey && cfg.projectId && cfg.appId);
+    }
+
+    function resolveConfig() {
+      if (validConfig(window.__FIREBASE_CONFIG__)) return window.__FIREBASE_CONFIG__;
+      const meta = document.querySelector('meta[name="firebase-config"]');
+      const metaCfg = parseConfig(meta?.content);
+      if (validConfig(metaCfg)) return metaCfg;
+      try {
+        const saved = parseConfig(window.localStorage.getItem(CONFIG_STORAGE_KEY));
+        if (validConfig(saved)) return saved;
+      } catch {
+        // Ignore
+      }
+      return null;
+    }
+
+    function connectFirebase() {
+      activeConfig = resolveConfig();
+      if (unsubPhotos) { unsubPhotos(); unsubPhotos = null; }
+      if (unsubSettings) { unsubSettings(); unsubSettings = null; }
+
+      if (!activeConfig) {
+        isFirebaseReady = false;
+        setCloudBadge('Setup Required', 'warn');
+        firebaseNoticeBox.classList.remove('hidden');
+        publicGalleryMeta.textContent = 'Configure Firebase via ⚙️ for all-device gallery sync';
+        setFeaturedPhoto(null);
+        renderGallery([]);
+        return;
+      }
+
+      try {
+        const appName = `gulishta_${activeConfig.projectId}`;
+        firebaseApp = getApps().find((a) => a.name === appName) || initializeApp(activeConfig, appName);
+        auth = getAuth(firebaseApp);
+        db = getFirestore(firebaseApp);
+        storage = getStorage(firebaseApp);
+        isFirebaseReady = true;
+
+        setCloudBadge('Cloud Live', 'live');
+        firebaseNoticeBox.classList.add('hidden');
+        publicGalleryMeta.textContent = 'Real-time Firebase sync • All visitors';
+
+        onAuthStateChanged(auth, (user) => {
+          setAdminUnlocked(Boolean(user));
+          renderGallery(latestItems);
+        });
+
+        unsubPhotos = onSnapshot(
+          collection(db, PUBLIC_PHOTOS_COLLECTION),
+          (snap) => {
+            const list = [];
+            snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
+            list.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+            latestItems = list;
+            setFeaturedPhoto(list[0] || null);
+            renderGallery(list);
+          },
+          (err) => {
+            console.warn('Photos listener error:', err);
+            setCloudBadge('Rules Check', 'warn');
+            publicGalleryMeta.textContent = 'Check Firestore rules for public_photos read access.';
+          }
+        );
+
+        unsubSettings = onSnapshot(
+          doc(db, SETTINGS_COLLECTION, GALLERY_SETTINGS_DOC),
+          (snap) => {
+            if (snap.exists()) {
+              const data = snap.data();
+              applyUploadPolicy(data.allowPublicUploads !== false && data.uploadsEnabled !== false);
+            } else {
+              applyUploadPolicy(true);
+            }
+          },
+          () => applyUploadPolicy(true)
+        );
+      } catch (err) {
+        console.error('Firebase init error:', err);
+        isFirebaseReady = false;
+        setCloudBadge('Config Error', 'warn');
+      }
+    }
+
+    // Firebase Setup Modal
+    const firebaseSetupModal = document.getElementById('firebaseSetupModal');
+    const firebaseConfigInput = document.getElementById('firebaseConfigInput');
+
+    document.getElementById('openFirebaseSetupBtn').addEventListener('click', () => {
+      firebaseConfigInput.value = activeConfig ? JSON.stringify(activeConfig, null, 2) : '';
+      firebaseSetupModal.classList.remove('hidden');
+      firebaseSetupModal.classList.add('flex');
+    });
+
+    document.getElementById('closeFirebaseSetupBtn').addEventListener('click', () => {
+      firebaseSetupModal.classList.add('hidden');
+      firebaseSetupModal.classList.remove('flex');
+    });
+
+    document.getElementById('saveFirebaseConfigBtn').addEventListener('click', () => {
+      const parsed = parseConfig(firebaseConfigInput.value);
+      if (!validConfig(parsed)) {
+        showToast('Invalid JSON. Include apiKey, projectId, and appId.', 'error');
+        return;
+      }
+      try {
+        window.localStorage.setItem(CONFIG_STORAGE_KEY, JSON.stringify(parsed));
+      } catch {
+        // Ignore
+      }
+      connectFirebase();
+      firebaseSetupModal.classList.add('hidden');
+      firebaseSetupModal.classList.remove('flex');
+      showToast('Firebase connected!');
+    });
+
+    document.getElementById('clearFirebaseConfigBtn').addEventListener('click', () => {
+      try {
+        window.localStorage.removeItem(CONFIG_STORAGE_KEY);
+      } catch {
+        // Ignore
+      }
+      firebaseConfigInput.value = '';
+      connectFirebase();
+      showToast('Firebase config cleared.');
+    });
+
+    // Admin Modal
+    const adminModal = document.getElementById('adminModal');
+    const adminLoginForm = document.getElementById('adminLoginForm');
+    const adminUnlockedPanel = document.getElementById('adminUnlockedPanel');
+    const adminPasswordInput = document.getElementById('adminPasswordInput');
+    const adminLockBtn = document.getElementById('adminLockBtn');
+
+    function setAdminUnlocked(unlocked) {
+      adminLoginForm.classList.toggle('hidden', unlocked);
+      adminUnlockedPanel.classList.toggle('hidden', !unlocked);
+      adminLockBtn.textContent = unlocked ? '🔓' : '🔒';
+    }
+
+    adminLockBtn.addEventListener('click', () => {
+      adminPasswordInput.value = '';
+      adminModal.classList.remove('hidden');
+      adminModal.classList.add('flex');
+    });
+
+    document.getElementById('closeAdminModalBtn').addEventListener('click', () => {
+      adminModal.classList.add('hidden');
+      adminModal.classList.remove('flex');
+    });
+
+    document.getElementById('adminLoginSubmitBtn').addEventListener('click', async () => {
+      if (!isFirebaseReady || !auth) {
+        showToast('Connect Firebase via ⚙️ before Admin sign-in.', 'error');
+        return;
+      }
+      const pwd = adminPasswordInput.value.trim();
+      if (!pwd) {
+        showToast('Enter Admin password.', 'error');
+        return;
+      }
+      try {
+        await signInWithEmailAndPassword(auth, ADMIN_EMAIL, pwd);
+        setAdminUnlocked(true);
+        renderGallery(latestItems);
+        showToast('Admin signed in!');
+      } catch (err) {
+        console.error('Admin auth error:', err);
+        showToast('Invalid Admin credentials.', 'error');
+      }
+    });
+
+    document.getElementById('adminLogoutBtn').addEventListener('click', async () => {
+      if (auth?.currentUser) {
+        await signOut(auth).catch(() => {});
+      }
+      setAdminUnlocked(false);
+      renderGallery(latestItems);
+      adminModal.classList.add('hidden');
+      adminModal.classList.remove('flex');
+      showToast('Admin locked.');
+    });
+
+    toggleUploadsBtn.addEventListener('click', async () => {
+      if (!isFirebaseReady || !db || !auth?.currentUser) {
+        showToast('Admin login required.', 'error');
+        return;
+      }
+      const next = !uploadsEnabled;
+      try {
+        await setDoc(
+          doc(db, SETTINGS_COLLECTION, GALLERY_SETTINGS_DOC),
+          { allowPublicUploads: next, uploadsEnabled: next, updatedAt: serverTimestamp() },
+          { merge: true }
+        );
+        applyUploadPolicy(next);
+        showToast(next ? 'Public uploads enabled.' : 'Public uploads paused.');
+      } catch (err) {
+        console.error('Policy update error:', err);
+        showToast('Failed to update upload setting.', 'error');
+      }
+    });
+
+    connectFirebase();
+  </script>
+</body>
+</html>
+```
